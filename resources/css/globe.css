@@ -1,0 +1,401 @@
+/*
+ * Snowglobe: the countdown sits in the base of a glass globe holding a small harbour town; a shake
+ * stirs the snow. The newest discussions hang like baubles, the advent doors are baubles, and the
+ * Tags page is a row of windows: lit where there is something new, frosted where all is read.
+ */
+html[data-wintertide='globe'] {
+  --wt-hero-bg: radial-gradient(120% 90% at 75% 20%, #2b4f7d, #10233a 60%);
+  --wt-hero-ink: #fff;
+  --wt-hero-muted: #cfe0f2;
+  --wt-accent: #f2b134;
+  --wt-accent-ink: #241800;
+  --wt-card: #fff;
+  --wt-card-ink: #10233a;
+  --wt-card-muted: #4b5d73;
+  --wt-door: #d62839;
+  --wt-door-ink: #fff;
+  --wt-door-open: #eef4f8;
+  --wt-glow: #f2b134;
+  --wt-radius: 16px;
+  --wt-pane: linear-gradient(160deg, #fff, #e7f0f6);
+  --wt-pane-frame: #f6fafc;
+}
+html[data-wintertide='globe'][data-theme^='dark'] {
+  --wt-card: #121d30;
+  --wt-card-ink: #e8f0f8;
+  --wt-card-muted: #9fb1c6;
+  --wt-door-open: #0a1220;
+  --wt-pane: linear-gradient(160deg, #16243a, #0f1a2c);
+  --wt-pane-frame: #1b2a42;
+}
+
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-hero,
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-band,
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-button {
+  border-radius: 0;
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-button {
+  border-radius: 999px;
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-button:not(.Wintertide-button--primary) {
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Copy on the left, the globe on the right, the newest discussions in a row beneath both. */
+html[data-wintertide='globe'] .Wintertide-hero-side {
+  display: contents;
+}
+html[data-wintertide='globe'] .Wintertide-hero-inner {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  row-gap: 14px;
+}
+html[data-wintertide='globe'] .Wintertide-latest {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+html[data-wintertide='globe'] .Wintertide-shake {
+  grid-column: 2;
+  margin-top: -6px;
+}
+
+html[data-wintertide='globe'] .Wintertide-stat {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d8e6f4;
+}
+html[data-wintertide='globe'] .Wintertide-stat b {
+  color: #fff;
+}
+
+/* The globe: glass, the town, the snow, and the countdown on its base. */
+html[data-wintertide='globe'] .Wintertide-art {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 300px;
+  height: 330px;
+}
+html[data-wintertide='globe'] .Wintertide-art::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  background-image: radial-gradient(circle at 36% 26%, rgba(255, 255, 255, 0.4), rgba(156, 195, 230, 0.1) 52%, rgba(13, 32, 56, 0.5)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='%23183a63'/%3E%3Ccircle cx='196' cy='70' r='16' fill='%23fff6d8'/%3E%3Cpath d='M0 200 Q70 160 140 185 T280 178 V280 H0z' fill='%23e9f2fa'/%3E%3Cg fill='%230e2742'%3E%3Cpath d='M60 196v-38l22-18 22 18v38z'/%3E%3Cpath d='M108 198v-52l28-24 28 24v52z'/%3E%3Cpath d='M172 196v-34l18-16 18 16v34z'/%3E%3Cpath d='M226 192h-32l16-50z'/%3E%3C/g%3E%3Cg fill='%23ffd37a'%3E%3Crect x='76' y='168' width='8' height='10'/%3E%3Crect x='126' y='156' width='9' height='12'/%3E%3Crect x='140' y='176' width='9' height='12'/%3E%3Crect x='186' y='172' width='7' height='9'/%3E%3C/g%3E%3Cpath d='M0 214 Q80 196 140 208 T280 202 V280 H0z' fill='%23fff'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%;
+}
+html[data-wintertide='globe'] .Wintertide-art.is-shakable {
+  cursor: pointer;
+}
+html[data-wintertide='globe'] .Wintertide-art:focus-visible {
+  outline: 3px solid var(--wt-glow);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+/* The snow inside the glass: always drifting down; a shake throws a flurry up that settles again. */
+html[data-wintertide='globe'] .Wintertide-art-snow {
+  display: block;
+  position: absolute;
+  left: 10px;
+  top: 0;
+  z-index: 1;
+  width: 280px;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+html[data-wintertide='globe'] .Wintertide-art-snow::before,
+html[data-wintertide='globe'] .Wintertide-art-snow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -100%;
+  height: 200%;
+  background-image: radial-gradient(3px 3px at 12% 18%, #fff 50%, transparent 55%), radial-gradient(2px 2px at 34% 42%, #fff 50%, transparent 55%),
+    radial-gradient(2.5px 2.5px at 58% 8%, #fff 50%, transparent 55%), radial-gradient(2px 2px at 76% 64%, #fff 50%, transparent 55%),
+    radial-gradient(3px 3px at 90% 30%, #fff 50%, transparent 55%), radial-gradient(1.6px 1.6px at 46% 86%, #fff 50%, transparent 55%);
+  background-size: 140px 140px;
+  animation: wt-globe-fall 11s linear infinite;
+}
+html[data-wintertide='globe'] .Wintertide-art-snow::after {
+  background-size: 95px 95px;
+  opacity: 0.75;
+  animation-duration: 16s;
+}
+@keyframes wt-globe-fall {
+  to {
+    transform: translateY(50%);
+  }
+}
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-1::before,
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-1 .Wintertide-art-snow {
+  animation: wt-globe-shake-1 1.4s ease-out;
+}
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-2::before,
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-2 .Wintertide-art-snow {
+  animation: wt-globe-shake-2 1.4s ease-out;
+}
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-1 .Wintertide-art-snow::before,
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-1 .Wintertide-art-snow::after {
+  animation: wt-globe-flurry-1 4.5s cubic-bezier(0.2, 0.7, 0.3, 1), wt-globe-fall 11s linear 4.5s infinite;
+}
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-2 .Wintertide-art-snow::before,
+html[data-wintertide='globe'] .Wintertide-art.is-shaken-2 .Wintertide-art-snow::after {
+  animation: wt-globe-flurry-2 4.5s cubic-bezier(0.2, 0.7, 0.3, 1), wt-globe-fall 11s linear 4.5s infinite;
+}
+/* Thrown up and around, then drifting back down: two names, so every shake starts it again. */
+@keyframes wt-globe-flurry-1 {
+  0% {
+    transform: translateY(40%) rotate(0deg) scale(1.15);
+  }
+  25% {
+    transform: translateY(-5%) rotate(18deg) scale(1.15);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+@keyframes wt-globe-flurry-2 {
+  0% {
+    transform: translateY(40%) rotate(0deg) scale(1.15);
+  }
+  25% {
+    transform: translateY(-5%) rotate(-18deg) scale(1.15);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+@keyframes wt-globe-shake-1 {
+  20%,
+  60% {
+    transform: rotate(-6deg);
+  }
+  40%,
+  80% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes wt-globe-shake-2 {
+  20%,
+  60% {
+    transform: rotate(6deg);
+  }
+  40%,
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+html[data-wintertide='globe'] .Wintertide-art::after {
+  content: '';
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 0;
+  height: 76px;
+  background: linear-gradient(#d62839, #8f1523);
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+html[data-wintertide='globe'] .Wintertide-countdown {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 12px;
+  z-index: 1;
+  color: #fff;
+}
+html[data-wintertide='globe'] .Wintertide-countdown b {
+  display: inline;
+  font-size: 28px;
+}
+html[data-wintertide='globe'] .Wintertide-countdown span {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffe3e6;
+}
+
+/* The newest discussions, each with a bauble. */
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-latest a {
+  position: relative;
+  height: 100%;
+  padding: 12px 14px 12px 52px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-latest strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-latest small {
+  color: #cfe0f2;
+}
+html[data-wintertide='globe'] .Wintertide-latest a::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 40%), var(--wt-bauble, #d62839);
+}
+html[data-wintertide='globe'] .Wintertide-latest a::after {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 12px;
+  width: 8px;
+  height: 7px;
+  border-radius: 2px;
+  background: #c9d4e0;
+}
+html[data-wintertide='globe'] .Wintertide-latest-item--2 a {
+  --wt-bauble: #2a6f97;
+}
+html[data-wintertide='globe'] .Wintertide-latest-item--3 a {
+  --wt-bauble: #f2b134;
+}
+
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-slip {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* Advent baubles, each on its hook. */
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-advent {
+  border: 1px solid var(--control-bg);
+}
+html[data-wintertide='globe'] .Wintertide-doors {
+  row-gap: 12px;
+  padding-top: 6px;
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-door {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.6), transparent 38%), var(--wt-bauble, #d62839);
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+html[data-wintertide='globe'] .Wintertide-door::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 9px;
+  height: 6px;
+  margin-left: -4.5px;
+  border-radius: 2px;
+  background: #b8c4d1;
+}
+html[data-wintertide='globe'] .Wintertide-doors li:nth-child(6n + 2) .Wintertide-door {
+  --wt-bauble: #2a6f97;
+}
+html[data-wintertide='globe'] .Wintertide-doors li:nth-child(6n + 3) .Wintertide-door {
+  --wt-bauble: #c98a10;
+}
+html[data-wintertide='globe'] .Wintertide-doors li:nth-child(6n + 4) .Wintertide-door {
+  --wt-bauble: #3a8f5c;
+}
+html[data-wintertide='globe'] .Wintertide-doors li:nth-child(6n + 5) .Wintertide-door {
+  --wt-bauble: #8e3fb0;
+}
+html[data-wintertide='globe'] .Wintertide-doors li:nth-child(6n) .Wintertide-door {
+  --wt-bauble: #c4502a;
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-door.is-open {
+  background: var(--wt-door-open);
+  color: var(--wt-card-muted);
+  text-shadow: none;
+  box-shadow: inset 0 0 0 2px var(--wt-card-muted);
+}
+html[data-wintertide='globe'] .Wintertide-door.is-today {
+  box-shadow: 0 0 0 3px var(--wt-glow), 0 0 18px 4px rgba(242, 177, 52, 0.6);
+}
+html[data-wintertide='globe']:not(#x-hi) .Wintertide-reveal {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--wt-door-open);
+}
+
+/* The Tags page as windows: lit where something is new, frosted where all is read. */
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile {
+  position: relative;
+  float: none;
+  width: auto;
+  margin: 0;
+  border: 6px solid var(--wt-pane-frame);
+  border-radius: 18px 18px 6px 6px;
+  background: var(--wt-pane);
+  color: var(--wt-card-ink);
+  box-shadow: 0 0 0 1px var(--wt-card-muted), 0 6px 16px rgba(16, 35, 58, 0.1);
+}
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile.Wintertide-lit {
+  background: radial-gradient(90% 80% at 50% 100%, #ffd98a, #ffefc8 60%, #fff8e6);
+  color: #2a1e00;
+}
+html[data-wintertide='globe'][data-theme^='dark'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile.Wintertide-lit {
+  background: radial-gradient(90% 80% at 50% 100%, #c98a1c, #5a3e10 70%, #2b2010);
+  color: #fff3d6;
+}
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-info,
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-name,
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-description,
+html[data-wintertide='globe'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-lastPostedDiscussion {
+  color: inherit;
+}
+
+@media (max-width: 767px) {
+  html[data-wintertide='globe'] .Wintertide-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-wintertide='globe'] .Wintertide-art {
+    grid-column: 1;
+    grid-row: 1;
+    width: 240px;
+    height: 264px;
+  }
+  html[data-wintertide='globe'] .Wintertide-art::before,
+  html[data-wintertide='globe'] .Wintertide-art-snow {
+    left: 8px;
+    width: 224px;
+    height: 224px;
+  }
+  html[data-wintertide='globe'] .Wintertide-art::after {
+    left: 24px;
+    right: 24px;
+    height: 62px;
+  }
+  html[data-wintertide='globe'] .Wintertide-countdown {
+    left: 24px;
+    right: 24px;
+    bottom: 8px;
+  }
+  html[data-wintertide='globe'] .Wintertide-shake {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  html[data-wintertide='globe'] .Wintertide-latest {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

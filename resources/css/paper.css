@@ -1,0 +1,317 @@
+/*
+ * Papercut: layered paper hills, trees and houses under a moon. The countdown and the newest
+ * discussions hang as paper tags, the advent doors are folded envelopes, and the Tags page ties
+ * each tag to a red ribbon.
+ */
+html[data-wintertide='paper'] {
+  --wt-hero-bg: #cfe3d6;
+  --wt-hero-ink: #0f2a20;
+  --wt-hero-muted: #2f4a3e;
+  --wt-accent: #c8323c;
+  --wt-accent-ink: #fff;
+  --wt-card: #fff;
+  --wt-card-ink: #14201b;
+  --wt-card-muted: #52615a;
+  --wt-door: #fff;
+  --wt-door-ink: #0f4d3a;
+  --wt-door-open: #eef4ef;
+  --wt-glow: #9a1f28;
+  --wt-radius: 4px;
+  --wt-green: #0f4d3a;
+  --wt-red: #c8323c;
+  --wt-serif: 'DM Serif Display', 'Playfair Display', Didot, 'Bodoni 72', Georgia, serif;
+  --wt-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 230' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3Cfilter id='s'%3E%3CfeDropShadow dx='0' dy='-3' stdDeviation='4' flood-opacity='.28'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='1040' cy='120' r='42' fill='%23fff8e4'/%3E%3Cg filter='url(%23s)' fill='%239fc8b0'%3E%3Cpath d='M0 120 Q200 50 420 100 T860 80 T1280 70 V230 H0z'/%3E%3Cpath d='M700 12l-15 28h9l-13 24h11l-15 26h47l-15-26h11l-13-24h9z M780 22l-15 28h9l-13 24h11l-15 26h47l-15-26h11l-13-24h9z M1190 10l-15 28h9l-13 24h11l-15 26h47l-15-26h11l-13-24h9z'/%3E%3C/g%3E%3Cg filter='url(%23s)' fill='%235f9f80'%3E%3Cpath d='M0 160 Q260 110 520 150 T1000 130 T1280 140 V230 H0z'/%3E%3Cpath d='M880 148v-40l26-22 26 22v40z M944 146v-30l20-18 20 18v30z'/%3E%3C/g%3E%3Cg fill='%23ffd37a'%3E%3Crect x='898' y='120' width='9' height='11'/%3E%3Crect x='958' y='124' width='8' height='10'/%3E%3C/g%3E%3Cpath filter='url(%23s)' d='M0 196 Q300 166 640 192 T1280 186 V230 H0z' fill='%232f7a5c'/%3E%3C/svg%3E");
+}
+html[data-wintertide='paper'][data-theme^='dark'] {
+  --wt-hero-bg: #0b3a2c;
+  --wt-hero-ink: #fff;
+  --wt-hero-muted: #cfe3d6;
+  --wt-card: #13211c;
+  --wt-card-ink: #eaf2ed;
+  --wt-card-muted: #9db3a8;
+  --wt-door: #183128;
+  --wt-door-ink: #eaf2ed;
+  --wt-door-open: #0c1613;
+  --wt-glow: #e2ad3b;
+  --wt-accent: #d33b45;
+  --wt-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 230' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3Cfilter id='s'%3E%3CfeDropShadow dx='0' dy='-3' stdDeviation='4' flood-opacity='.35'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='1040' cy='120' r='42' fill='%23f4ecd0'/%3E%3Cg filter='url(%23s)' fill='%230f4d3a'%3E%3Cpath d='M0 120 Q200 50 420 100 T860 80 T1280 70 V230 H0z'/%3E%3Cpath d='M700 12l-15 28h9l-13 24h11l-15 26h47l-15-26h11l-13-24h9z M780 22l-15 28h9l-13 24h11l-15 26h47l-15-26h11l-13-24h9z M1190 10l-15 28h9l-13 24h11l-15 26h47l-15-26h11l-13-24h9z'/%3E%3C/g%3E%3Cg filter='url(%23s)' fill='%2316624a'%3E%3Cpath d='M0 160 Q260 110 520 150 T1000 130 T1280 140 V230 H0z'/%3E%3Cpath d='M880 148v-40l26-22 26 22v40z M944 146v-30l20-18 20 18v30z'/%3E%3C/g%3E%3Cg fill='%23ffd37a'%3E%3Crect x='898' y='120' width='9' height='11'/%3E%3Crect x='958' y='124' width='8' height='10'/%3E%3C/g%3E%3Cpath filter='url(%23s)' d='M0 196 Q300 166 640 192 T1280 186 V230 H0z' fill='%231f7a5c'/%3E%3C/svg%3E");
+}
+
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-title,
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-band-title,
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-advent-title,
+html[data-wintertide='paper'] .Wintertide-stat b,
+html[data-wintertide='paper'] .Wintertide-countdown b,
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-latest strong {
+  font-family: var(--wt-serif);
+  font-weight: 400;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-title {
+  font-size: clamp(34px, 4.4vw, 52px);
+}
+
+/* The paper landscape along the bottom of the welcome. */
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-hero {
+  padding-bottom: 170px;
+}
+html[data-wintertide='paper'] .Wintertide-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 230px;
+  background: var(--wt-hills) bottom / cover no-repeat;
+  pointer-events: none;
+}
+html[data-wintertide='paper'] .Wintertide-hero-inner {
+  align-items: start;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-kicker {
+  color: var(--wt-glow);
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-button {
+  border-radius: 4px;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-button:not(.Wintertide-button--primary) {
+  background: #fff;
+  color: var(--wt-green);
+  box-shadow: none;
+}
+html[data-wintertide='paper'] .Wintertide-stat {
+  min-width: 0;
+  padding: 0 18px 0 0;
+  text-align: left;
+}
+html[data-wintertide='paper'] .Wintertide-stat b {
+  font-size: 26px;
+}
+
+/* Paper tags on strings: the countdown first, then the newest discussions. */
+html[data-wintertide='paper'] .Wintertide-hero-side {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  margin-top: -40px;
+}
+html[data-wintertide='paper'] .Wintertide-latest {
+  display: contents;
+}
+html[data-wintertide='paper'] .Wintertide-art,
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-latest a {
+  position: relative;
+  margin-top: var(--wt-string, 40px);
+  padding: 22px 12px 12px;
+  clip-path: polygon(18% 0, 82% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+  background: #fff;
+  color: #14201b;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+  transform: rotate(var(--wt-tilt, 0deg));
+  transform-origin: 50% 0;
+}
+html[data-wintertide='paper'] .Wintertide-art {
+  --wt-string: 30px;
+  --wt-tilt: -3deg;
+  background: var(--wt-red);
+  color: #fff;
+}
+html[data-wintertide='paper'] .Wintertide-latest-item--1 {
+  --wt-string: 64px;
+  --wt-tilt: 2.5deg;
+}
+html[data-wintertide='paper'] .Wintertide-latest-item--2 {
+  --wt-string: 40px;
+  --wt-tilt: -2deg;
+}
+html[data-wintertide='paper'] .Wintertide-latest-item--3 {
+  display: none;
+}
+/* The string each tag hangs from, and the hole it is tied through. */
+html[data-wintertide='paper'] .Wintertide-latest-item {
+  position: relative;
+}
+html[data-wintertide='paper'] .Wintertide-latest-item::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1.5px;
+  height: calc(var(--wt-string) + 8px);
+  background: var(--wt-hero-ink);
+  opacity: 0.45;
+}
+html[data-wintertide='paper'] .Wintertide-hero-side {
+  background: linear-gradient(var(--wt-hero-ink), var(--wt-hero-ink)) calc((100% - 28px) / 6) 0 / 1.5px 38px no-repeat;
+}
+html[data-wintertide='paper'] .Wintertide-art::after,
+html[data-wintertide='paper'] .Wintertide-latest a::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--wt-hero-bg);
+}
+html[data-wintertide='paper'] .Wintertide-countdown b {
+  font-size: 44px;
+}
+html[data-wintertide='paper'] .Wintertide-countdown span {
+  font-weight: 500;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-latest strong {
+  font-size: 15px;
+  line-height: 1.2;
+  color: #14201b;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-latest small {
+  color: #5a6a62;
+}
+
+/* The member's band: green paper with a scalloped edge. */
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-band {
+  position: relative;
+  margin-bottom: 10px;
+  background: var(--wt-green);
+  color: #fff;
+}
+html[data-wintertide='paper'] .Wintertide-band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: radial-gradient(circle at 10px 0, var(--wt-green) 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-band-title {
+  color: #fff;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-slip {
+  background: #fff;
+  color: var(--wt-green);
+}
+
+/* Advent envelopes: a coloured flap that folds back once opened. */
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-advent {
+  border: 1px solid var(--control-bg);
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-advent-title {
+  font-size: 22px;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-door {
+  overflow: hidden;
+  border: 1px solid var(--control-bg);
+  border-radius: 2px;
+  font-family: var(--wt-serif);
+  font-weight: 400;
+  font-size: 17px;
+}
+html[data-wintertide='paper'] .Wintertide-door::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 44%;
+  background: var(--wt-flap, #1f6b50);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: transform 0.3s;
+  transform-origin: 50% 0;
+}
+html[data-wintertide='paper'] .Wintertide-door span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+}
+html[data-wintertide='paper'] .Wintertide-doors li:nth-child(3n + 2) .Wintertide-door {
+  --wt-flap: #c8323c;
+}
+html[data-wintertide='paper'] .Wintertide-doors li:nth-child(4n) .Wintertide-door {
+  --wt-flap: #d9a030;
+}
+html[data-wintertide='paper'] .Wintertide-door.is-open::before {
+  transform: scaleY(-1);
+  opacity: 0.55;
+}
+html[data-wintertide='paper'] .Wintertide-door.is-today {
+  box-shadow: none;
+  outline: 2px solid var(--wt-red);
+  outline-offset: 2px;
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-reveal {
+  padding: 10px 12px;
+  border: 1px dashed var(--control-bg);
+}
+html[data-wintertide='paper']:not(#x-hi) .Wintertide-reveal strong {
+  font-family: var(--wt-serif);
+  font-weight: 400;
+  font-size: 17px;
+}
+
+/* The Tags page: each tag tied to a red ribbon. */
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTiles {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 4px solid var(--wt-red);
+  /* An outline that follows each tag's cut corners: a filter on the row draws it around the clipped tags. */
+  filter: drop-shadow(0 0 1px rgba(20, 32, 27, 0.35)) drop-shadow(0 4px 6px rgba(20, 32, 27, 0.12));
+}
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile {
+  float: none;
+  width: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--wt-card);
+  color: var(--wt-card-ink);
+  clip-path: polygon(14% 0, 86% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  transform-origin: 50% 0;
+}
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile:nth-child(3n + 1) {
+  transform: rotate(-1deg);
+}
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile:nth-child(3n + 2) {
+  transform: rotate(0.8deg);
+}
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-info,
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-description,
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-lastPostedDiscussion {
+  color: var(--wt-card-ink);
+}
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-info {
+  padding-top: 26px;
+}
+html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-name {
+  font-family: var(--wt-serif);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--wt-card-ink);
+}
+
+@media (max-width: 767px) {
+  html[data-wintertide='paper']:not(#x-hi) .Wintertide-hero {
+    padding-bottom: 150px;
+  }
+  html[data-wintertide='paper'] .Wintertide-hero::after {
+    height: 160px;
+  }
+  html[data-wintertide='paper'] .Wintertide-hero-side {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    margin-top: 0;
+  }
+  html[data-wintertide='paper'] .Wintertide-art {
+    --wt-string: 0px;
+  }
+  html[data-wintertide='paper'] .Wintertide-latest-item--1 {
+    --wt-string: 12px;
+  }
+  html[data-wintertide='paper'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile:nth-child(n) {
+    transform: none;
+  }
+  html[data-wintertide='paper'] .Wintertide-hero-side {
+    background: none;
+  }
+}

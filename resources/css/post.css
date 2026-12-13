@@ -1,0 +1,335 @@
+/*
+ * Night Post: a winter post office. Discussions arrive as letters, the countdown is a postmark, the
+ * forum's numbers are stamps, the advent calendar is a wall of brass P.O. boxes and the Tags page
+ * is a sorting wall of pigeonholes.
+ */
+html[data-wintertide='post'] {
+  --wt-hero-bg: linear-gradient(#0d1734, #1c2d5e 70%, #22356b);
+  --wt-hero-ink: #fff;
+  --wt-hero-muted: #d6ddf0;
+  --wt-accent: #c41230;
+  --wt-accent-ink: #fff;
+  --wt-card: #fbf7ec;
+  --wt-card-ink: #1a2233;
+  --wt-card-muted: #555c6b;
+  --wt-door: linear-gradient(#d9b04a, #a5791b);
+  --wt-door-ink: #2a1f05;
+  --wt-door-open: #0b1020;
+  --wt-glow: #f3cf72;
+  --wt-paper: #fbf7ec;
+  --wt-paper-ink: #1a2233;
+  --wt-wood: #2b3654;
+  --wt-red: #c41230;
+  --wt-serif: Rockwell, 'Roboto Slab', 'Zilla Slab', Georgia, serif;
+}
+html[data-wintertide='post'][data-theme^='dark'] {
+  --wt-accent: #e0324a;
+  --wt-wood: #0b1020;
+  --wt-card: #161e33;
+  --wt-card-ink: #eef1f7;
+  --wt-card-muted: #a4acbe;
+}
+
+html[data-wintertide='post']:not(#x-hi) .Wintertide-title,
+html[data-wintertide='post']:not(#x-hi) .Wintertide-band-title,
+html[data-wintertide='post']:not(#x-hi) .Wintertide-advent-title {
+  font-family: var(--wt-serif);
+}
+
+/* The street at the foot of the welcome, with a window or two still lit. */
+html[data-wintertide='post']:not(#x-hi) .Wintertide-hero {
+  padding-bottom: 76px;
+}
+html[data-wintertide='post'] .Wintertide-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V40h90V22l30-16 30 16v18h120V30l40-24 40 24v10h150V26h60v14h170V18l36-14 36 14v22h140V30l44-22 44 22v10h120V24h70v46z' fill='%230b1226'/%3E%3Cg fill='%23f3cf72'%3E%3Crect x='108' y='34' width='10' height='12'/%3E%3Crect x='318' y='36' width='10' height='12'/%3E%3Crect x='438' y='34' width='10' height='12'/%3E%3Crect x='690' y='30' width='10' height='12'/%3E%3Crect x='1032' y='36' width='10' height='12'/%3E%3C/g%3E%3C/svg%3E")
+    bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* The forum's numbers, as stamps. */
+html[data-wintertide='post'] .Wintertide-stat {
+  --perf: radial-gradient(circle at 4px 4px, transparent 3px, #000 3.5px);
+  min-width: 84px;
+  padding: 9px 12px 8px;
+  background: var(--wt-paper);
+  color: var(--wt-paper-ink);
+  -webkit-mask: var(--perf) -4px -4px / 8px 8px, linear-gradient(#000, #000) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  mask: var(--perf) -4px -4px / 8px 8px, linear-gradient(#000, #000) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+}
+html[data-wintertide='post'] .Wintertide-stat b {
+  font-family: var(--wt-serif);
+  font-size: 22px;
+  color: var(--wt-red);
+}
+html[data-wintertide='post'] .Wintertide-stat span {
+  font-weight: 600;
+}
+
+/* The countdown, as a postmark. */
+html[data-wintertide='post'] .Wintertide-art {
+  position: absolute;
+  right: 4px;
+  top: -28px;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  width: 132px;
+  height: 132px;
+  border: 3px solid #f3cf72;
+  border-radius: 50%;
+  color: #f3cf72;
+  background: rgba(13, 23, 52, 0.6);
+  transform: rotate(-12deg);
+}
+html[data-wintertide='post'] .Wintertide-art::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px solid #f3cf72;
+  border-radius: 50%;
+}
+html[data-wintertide='post'] .Wintertide-countdown b {
+  font-family: var(--wt-serif);
+  font-size: 40px;
+}
+html[data-wintertide='post'] .Wintertide-countdown span {
+  display: block;
+  max-width: 9em;
+  margin: 2px auto 0;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* The newest discussions, as letters with an airmail edge and a stamp. */
+html[data-wintertide='post'] .Wintertide-latest {
+  padding-top: 18px;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-latest a {
+  position: relative;
+  max-width: 410px;
+  padding: 16px 64px 12px 16px;
+  border-radius: 4px;
+  background: var(--wt-paper);
+  color: var(--wt-paper-ink);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+html[data-wintertide='post'] .Wintertide-latest a::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(135deg, #c41230 0 10px, transparent 10px 20px, #16244a 20px 30px, transparent 30px 40px);
+}
+html[data-wintertide='post'] .Wintertide-latest a::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  width: 38px;
+  height: 46px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M10 2v16M3 6l14 8M3 14l14-8M8 3.5l2 1.5 2-1.5M8 16.5l2-1.5 2 1.5'/%3E%3C/svg%3E")
+      center / 18px no-repeat,
+    var(--wt-stamp, #c41230);
+  --perf: radial-gradient(circle at 3px 3px, transparent 2px, #000 2.5px);
+  -webkit-mask: var(--perf) -3px -3px / 6px 6px, linear-gradient(#000, #000) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat;
+  mask: var(--perf) -3px -3px / 6px 6px, linear-gradient(#000, #000) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat;
+}
+html[data-wintertide='post'] .Wintertide-latest-item--2 a {
+  --wt-stamp: #2f6b4a;
+  margin-left: 34px;
+  transform: rotate(1.2deg);
+}
+html[data-wintertide='post'] .Wintertide-latest-item--3 a {
+  --wt-stamp: #16244a;
+  margin-left: 10px;
+  transform: rotate(-1deg);
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-latest strong {
+  font-family: var(--wt-serif);
+  font-size: 16px;
+  color: var(--wt-paper-ink);
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-latest small {
+  color: #555c6b;
+}
+html[data-wintertide='post'] .Wintertide-latest a:hover strong {
+  text-decoration: underline;
+}
+
+/* The member's band: slips from the post office counter. */
+html[data-wintertide='post']:not(#x-hi) .Wintertide-band {
+  background: #16244a;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-slip {
+  border-radius: 4px;
+  border-left: 5px solid var(--wt-red);
+  background: var(--wt-paper);
+  color: var(--wt-paper-ink);
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-slip--alerts {
+  border-left-color: #c99a2e;
+}
+
+/* The advent calendar: brass P.O. boxes in a dark wooden frame. */
+html[data-wintertide='post']:not(#x-hi) .Wintertide-advent {
+  background: var(--wt-wood);
+  color: #fff;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-advent-title {
+  color: #fff;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-advent-title small {
+  color: #f3cf72;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-door {
+  border-radius: 5px;
+  background: var(--wt-door);
+  color: var(--wt-door-ink);
+  font-family: var(--wt-serif);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+}
+html[data-wintertide='post'] .Wintertide-door span {
+  position: absolute;
+  top: 16%;
+  left: 0;
+  right: 0;
+}
+/* The keyhole; an open box shows the letter inside instead. */
+html[data-wintertide='post'] .Wintertide-door::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  width: 6px;
+  height: 9px;
+  margin-left: -3px;
+  border-radius: 3px 3px 1px 1px;
+  background: #3a2a06;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-door.is-open {
+  background: var(--wt-door-open);
+  color: #f3cf72;
+  box-shadow: inset 0 0 0 2px #c99a2e;
+}
+html[data-wintertide='post'] .Wintertide-door.is-open::after {
+  left: 20%;
+  width: 60%;
+  height: 26%;
+  margin: 0;
+  border-radius: 2px;
+  bottom: 14%;
+  background: var(--wt-paper);
+}
+html[data-wintertide='post'] .Wintertide-door.is-today {
+  animation: wt-post-glow 1.8s ease-in-out infinite alternate;
+}
+html[data-wintertide='post'] .Wintertide-door[disabled] {
+  opacity: 1;
+  filter: grayscale(0.7) brightness(0.62);
+}
+html[data-wintertide='post'] .Wintertide-door.is-picked {
+  outline-color: #fff;
+}
+@keyframes wt-post-glow {
+  from {
+    box-shadow: 0 0 0 2px #fff, 0 0 6px 2px #f3cf72;
+  }
+  to {
+    box-shadow: 0 0 0 2px #fff, 0 0 16px 6px #f3cf72;
+  }
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--wt-paper);
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal,
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal a,
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal p,
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal strong {
+  color: var(--wt-paper-ink);
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal small {
+  color: #555c6b;
+}
+html[data-wintertide='post']:not(#x-hi) .Wintertide-reveal strong {
+  font-family: var(--wt-serif);
+}
+
+/* The Tags page as a sorting wall: each tag a pigeonhole with a brass name plate. */
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--wt-wood);
+}
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile {
+  float: none;
+  width: auto;
+  margin: 0;
+  border-radius: 4px;
+  background: var(--wt-card);
+  color: var(--wt-card-ink);
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.14);
+}
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-info,
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-description,
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-lastPostedDiscussion {
+  color: var(--wt-card-ink);
+}
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-name {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 3px;
+  font-family: var(--wt-serif);
+  font-size: 15px;
+  background: linear-gradient(#e7c873, #b98b25);
+  color: #2a1f05;
+}
+html[data-wintertide='post'][data-wintertide-wall]:not(#x-hi) .TagsPage .TagTile .TagTile-lastPostedDiscussion {
+  margin: 0 12px 12px;
+  padding: 6px 10px;
+  border-left: 4px solid var(--tag-bg, var(--wt-red));
+  border-radius: 3px;
+  background: var(--wt-paper);
+  color: var(--wt-paper-ink);
+}
+
+@media (max-width: 767px) {
+  html[data-wintertide='post'] .Wintertide-art {
+    position: relative;
+    top: 0;
+    right: auto;
+    justify-self: end;
+    width: 96px;
+    height: 96px;
+    margin: 0 4px -34px 0;
+  }
+  html[data-wintertide='post'] .Wintertide-countdown b {
+    font-size: 28px;
+  }
+  html[data-wintertide='post'] .Wintertide-countdown span {
+    font-size: 9px;
+  }
+  html[data-wintertide='post']:not(#x-hi) .Wintertide-latest a {
+    max-width: none;
+  }
+  html[data-wintertide='post'] .Wintertide-latest-item--2 a {
+    margin-left: 18px;
+  }
+  html[data-wintertide='post'] .Wintertide-latest-item--3 a {
+    margin-left: 0;
+  }
+  html[data-wintertide='post'] .Wintertide-stat {
+    min-width: 72px;
+  }
+}
