@@ -1,0 +1,104 @@
+ernestdefoe-wintertide:
+  admin:
+    season:
+      starts: Erster Tag (MM-TT)
+      ends: Letzter Tag (MM-TT)
+      help: Das Theme erscheint vom ersten bis zum letzten Tag in der Zeitzone des Forums; den Rest des Jahres sieht das Forum aus wie immer. Der Zeitraum darf über Neujahr gehen.
+      timezone: Zeitzone
+      timezone_help: Leer lassen, um die Zeitzone von Festoon oder des Servers zu verwenden.
+      placeholder: MM-TT
+      invalid_day: Gib Monat und Tag wie 11-24 an.
+      invalid_timezone: Diese Zeitzone kennt PHP nicht, z. B. Europe/Berlin.
+    looks:
+      post: Nachtpost
+      globe: Schneekugel
+      paper: Scherenschnitt
+    look:
+      heading: Standard-Look
+      help: Was Besucher sehen, bis sie über die Auswahl im Header einen eigenen Look wählen.
+      preview: Vorschau
+      invalid: Wähle einen der drei Looks.
+    parts:
+      hero: Begrüßung für Gäste mit Countdown und den neuesten Diskussionen
+      band: Leiste für Mitglieder mit ungelesenen Diskussionen und Benachrichtigungen
+      advent: Adventskalender
+      wall: Festliche Forenliste auf der Tags-Seite
+      switcher: Besucher dürfen ihren Look wählen
+    tips:
+      label: Adventstipps
+      help: Einer pro Zeile. Hinter jedem dritten Türchen steckt ein Tipp statt einer Diskussion; leer lassen für die eingebauten Tipps.
+
+  api:
+    not_open_yet: Dieses Türchen öffnet sich erst später im Dezember.
+
+  theme:
+    looks:
+      post: Nachtpost
+      globe: Schneekugel
+      paper: Scherenschnitt
+    switcher:
+      label: Look wählen
+    settings:
+      heading: Weihnachts-Look
+    hero:
+      kicker: Frohe Festtage
+      title: Frohe Festtage
+      text: Lies als Gast alles mit und mach mit, sobald du beitrittst.
+      join: Der Community beitreten
+      browse: Diskussionen ansehen
+      stats:
+        discussions: "{count, plural, one {Diskussion} other {Diskussionen}}"
+        posts: "{count, plural, one {Beitrag} other {Beiträge}}"
+        members: "{count, plural, one {Mitglied} other {Mitglieder}}"
+        online: online
+      countdown: "{count, plural, one {Tag bis Weihnachten} other {Tage bis Weihnachten}}"
+      christmas: Frohe Weihnachten
+      after: Schöne Feiertage
+      by: "{name}, {time}"
+      shake: Schütteln
+    band:
+      morning: "Guten Morgen, {name}"
+      afternoon: "Guten Tag, {name}"
+      evening: "Guten Abend, {name}"
+      unread: "{count, plural, =0 {Nichts Ungelesenes} one {# ungelesene Diskussion} other {# ungelesene Diskussionen}}"
+      unread_many: Über 100 ungelesene Diskussionen
+      alerts: "{count, plural, one {# neue Benachrichtigung} other {# neue Benachrichtigungen}}"
+      start: Diskussion starten
+    advent:
+      title: Adventskalender
+      door: "Türchen {day}"
+      locked: "Öffnet sich am {day}. Dezember"
+      thread: Diesen Monat am meisten gelesen
+      tip: Ein Tipp
+      closed: Öffne ein Türchen, um zu sehen, was dahinter steckt.
+      before: Das erste Türchen öffnet sich am 1. Dezember.
+      error: Das Türchen ging nicht auf. Versuch es gleich noch einmal.
+    tips:
+      1: Folge einer Diskussion, um über jede Antwort Bescheid zu bekommen.
+      2: Erwähne jemanden mit @ und dem Namen, dann bekommt die Person eine Benachrichtigung.
+      3: Markiere einen Teil eines Beitrags und tippe auf Zitieren, um genau darauf zu antworten.
+      4: Ein Like bedankt sich beim Verfasser, ohne dass du antworten musst.
+      5: In deinen Einstellungen wählst du, welche Benachrichtigungen auch per E-Mail kommen.
+      6: Die Suche oben findet jede Diskussion über ihre Wörter.
+      7: Alles als gelesen markieren auf der Startseite gibt dir einen frischen Anfang.
+      8: Schnee und Mützen kannst du in deinen Einstellungen für dich ausschalten.
+    post:
+      hero:
+        kicker: Das Postamt hat die ganze Saison geöffnet
+        title: Die Weihnachtspost ist da
+        text: Lies als Gast jede Diskussion. Tritt bei, um selbst zu schreiben, Diskussionen zu folgen und Antworten in dein Fach zu bekommen.
+      band:
+        unread: "{count, plural, =0 {Keine Briefe im Fach} one {# Brief im Fach} other {# Briefe im Fach}}"
+        start: Brief schreiben
+      advent:
+        title: Postfächer
+    globe:
+      hero:
+        title: Eine warme Ecke für einen kalten Monat
+      advent:
+        title: Adventskugeln
+    paper:
+      hero:
+        title: Rück den Stuhl ans Fenster
+      advent:
+        title: Adventsumschläge
